@@ -1,6 +1,6 @@
-# Punish.csv
+# MySQL
 
-## Fields
+## Table 
 
 | Name | FieldType | Description |
 |-|-|-|
