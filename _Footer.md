@@ -1,0 +1,1 @@
+this wiki is licensed under WTFPL, the code is not. the code is not. the code is not. understand?
