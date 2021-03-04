@@ -1,0 +1,1 @@
+Hey! glad you could make it! these docs are mostly for me so I can look back and improve this code later on, but should totally help any potential contributor out! 
