@@ -15,7 +15,7 @@ CREATE TABLE `punish` (
   `punishTime` bigint(20) unsigned DEFAULT NULL COMMENT 'The time a user received the punishment they are currently serving, may be empty if user has points but their punishment has ended',
   `punishLength` int(10) unsigned DEFAULT NULL COMMENT 'The length of a punishment a user is serving, may be empty if user has points but their punishment has ended',
   `punishType` tinytext DEFAULT NULL COMMENT 'm, or b = mute or ban so that when it comes time to revoke a punishment the bot knows what to remove, may be empty if user has points but their punishment has ended',
-  `updateTime` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `updateTime` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp() COMMENT 'represents the last time that a row was updated (by any means)',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4;
 ```
