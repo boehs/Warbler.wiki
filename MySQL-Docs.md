@@ -10,7 +10,7 @@
 CREATE TABLE `punish` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `userId` bigint(20) unsigned NOT NULL COMMENT 'The snowflake id of a punished user',
-  `guildId` bigint(20) unsigned NOT NULL,
+  `guildId` bigint(20) unsigned NOT NULL COMMENT 'The id of the guild given user was punished in',
   `punishTier` tinyint(2) unsigned NOT NULL COMMENT 'The tier a given user is on (does not necessarily represent if the user is currently serving a punishment, as it may decrease (every two weeks!) before a users punishment is over), serves as a baseline for future punishments)',
   `punishTime` bigint(20) unsigned DEFAULT NULL COMMENT 'The time a user received the punishment they are currently serving, may be empty if user has points but their punishment has ended',
   `punishLength` int(10) unsigned DEFAULT NULL COMMENT 'The length of a punishment a user is serving, may be empty if user has points but their punishment has ended',
