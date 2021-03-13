@@ -2,6 +2,26 @@
 
 ## Punish
 
+### SQL
+
+```SQL
+-- warbler.punish definition
+
+CREATE TABLE `punish` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `userId` bigint(20) unsigned NOT NULL COMMENT 'The snowflake id of a punished user',
+  `guildId` bigint(20) unsigned NOT NULL,
+  `punishTier` tinyint(2) unsigned NOT NULL COMMENT 'The tier a given user is on (does not necessarily represent if the user is currently serving a punishment, as it may decrease (every two weeks!) before a users punishment is over), serves as a baseline for future punishments)',
+  `punishTime` bigint(20) unsigned DEFAULT NULL COMMENT 'The time a user received the punishment they are currently serving, may be empty if user has points but their punishment has ended',
+  `punishLength` int(10) unsigned DEFAULT NULL COMMENT 'The length of a punishment a user is serving, may be empty if user has points but their punishment has ended',
+  `punishType` tinytext DEFAULT NULL COMMENT 'm, or b = mute or ban so that when it comes time to revoke a punishment the bot knows what to remove, may be empty if user has points but their punishment has ended',
+  `updateTime` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4;
+```
+
+### Details
+
 | Name | Data Type | Description |
 |-|-|-|
 | `id` | bigint(20) unsigned | row id. used as `PRI` key |
@@ -18,6 +38,8 @@
 * if `punishTime` + `punishLength` = Current Time than remove the punishment corresponding to `punishType`
 
 ## Guilds
+
+### SQL
 
 ```sql
 -- warbler.guilds definition
